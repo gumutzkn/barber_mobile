@@ -1,74 +1,69 @@
-import { Image, StyleSheet, Platform } from 'react-native';
+//app/index.tsx
+import {
+  ScrollView,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from 'react-native';
+import { useRouter } from 'expo-router';
+import Ionicons from '@expo/vector-icons/Ionicons';
+import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { HelloWave } from '@/components/HelloWave';
-import ParallaxScrollView from '@/components/ParallaxScrollView';
-import { ThemedText } from '@/components/ThemedText';
-import { ThemedView } from '@/components/ThemedView';
+import { barberShops } from '../barbershops';
 
-export default function HomeScreen() {
+import BarberShopCard from '@/components/BarberShopCard';
+
+export default function Index() {
+  const router = useRouter();
+
   return (
-    <ParallaxScrollView
-      headerBackgroundColor={{ light: '#A1CEDC', dark: '#1D3D47' }}
-      headerImage={
-        <Image
-          source={require('@/assets/images/partial-react-logo.png')}
-          style={styles.reactLogo}
-        />
-      }>
-      <ThemedView style={styles.titleContainer}>
-        <ThemedText type="title">Welcome!</ThemedText>
-        <HelloWave />
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 1: Try it</ThemedText>
-        <ThemedText>
-          Edit <ThemedText type="defaultSemiBold">app/(tabs)/index.tsx</ThemedText> to see changes.
-          Press{' '}
-          <ThemedText type="defaultSemiBold">
-            {Platform.select({
-              ios: 'cmd + d',
-              android: 'cmd + m',
-              web: 'F12'
-            })}
-          </ThemedText>{' '}
-          to open developer tools.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 2: Explore</ThemedText>
-        <ThemedText>
-          Tap the Explore tab to learn more about what's included in this starter app.
-        </ThemedText>
-      </ThemedView>
-      <ThemedView style={styles.stepContainer}>
-        <ThemedText type="subtitle">Step 3: Get a fresh start</ThemedText>
-        <ThemedText>
-          When you're ready, run{' '}
-          <ThemedText type="defaultSemiBold">npm run reset-project</ThemedText> to get a fresh{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> directory. This will move the current{' '}
-          <ThemedText type="defaultSemiBold">app</ThemedText> to{' '}
-          <ThemedText type="defaultSemiBold">app-example</ThemedText>.
-        </ThemedText>
-      </ThemedView>
-    </ParallaxScrollView>
+    <SafeAreaView className='flex-1 bg-zinc-950'>
+      <View className='bg-zinc-950 px-4 py-6'>
+        {/* Header */}
+        <Text className='text-white text-3xl font-bold'>Schedule</Text>
+        <Text className='text-zinc-400 text-4xl font-bold'>an appointment</Text>
+
+        {/* Search */}
+        <View className='flex-row items-center bg-zinc-900 rounded-2xl px-4 py-1 mt-4'>
+          <Ionicons name='search' size={19} color='#3f3f46' />
+          <TextInput
+            className='flex-1 text-zinc-500 ml-2'
+            placeholder='Search'
+            placeholderTextColor='#3f3f46'
+          />
+        </View>
+
+        <View className='flex flex-row items-center justify-between mt-4'>
+          {/* Category Tabs */}
+          <View className='flex-row'>
+            <TouchableOpacity className='bg-zinc-800 px-4 py-2 rounded-xl mr-2'>
+              <Text className='text-zinc-200'>Nearby</Text>
+            </TouchableOpacity>
+            <TouchableOpacity className='bg-zinc-900 px-4 py-2 rounded-xl'>
+              <Text className='text-zinc-500'>Popular</Text>
+            </TouchableOpacity>
+          </View>
+
+          <TouchableOpacity
+            className='p-1'
+            onPress={() => router.push('/barbershops')}
+          >
+            <Text className='text-zinc-500 text-lg'>More</Text>
+          </TouchableOpacity>
+        </View>
+
+        {/* Barbershop List */}
+        <ScrollView
+          className='mt-4'
+          horizontal
+          showsHorizontalScrollIndicator={false}
+        >
+          {barberShops.map((shop) => (
+            <BarberShopCard key={shop.id} shopData={shop} isHomePage />
+          ))}
+        </ScrollView>
+      </View>
+    </SafeAreaView>
   );
 }
-
-const styles = StyleSheet.create({
-  titleContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-  },
-  stepContainer: {
-    gap: 8,
-    marginBottom: 8,
-  },
-  reactLogo: {
-    height: 178,
-    width: 290,
-    bottom: 0,
-    left: 0,
-    position: 'absolute',
-  },
-});
